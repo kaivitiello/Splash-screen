@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kai Vitiello projects</title>
+<meta name="claude:search" content="A one-screen portfolio splash page showing three small websites: a zamboni puzzle game, a record shop with a filter grid, and a prep hockey stats comparison table. Dark page with a large name and three screenshot cards side by side, each with a short plain description and a link. Like a developer portfolio or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--card:#1b1c20;--ink:#f3f3f1;--mu:#a2a4ab;--line:#2c2e34;--ac:#ff4b3a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(16px,3vw,40px) max(16px,4vw)}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(14px,2.5vh,28px)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--mu);max-width:46ch}
+header a{color:var(--mu);text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0 2px}
+header a:hover,header a:focus-visible{color:var(--ink);border-color:var(--ac);outline:0}
+ul{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+li{min-height:0}
+li a{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s}
+li a:hover,li a:focus-visible{transform:translateY(-3px);border-color:var(--ac);outline:0}
+img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.t{padding:14px 16px 16px}
+h2{font-size:20px;margin:0 0 4px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+h2 span{color:var(--ac);font-size:14px;font-weight:500;white-space:nowrap;align-self:center}
+.t p{margin:0;color:var(--mu);font-size:15px}
+.k{margin-top:8px;font-size:13px;color:var(--mu);opacity:.8}
+@media(max-width:760px){
+ header p{display:none}
+ ul{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+ li a{flex-direction:row}
+ img{width:38%;flex:none;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+ .t{padding:10px 12px;overflow:hidden}
+ h2{font-size:17px;display:block}h2 span{display:none}
+ .t p{font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ .k{display:none}
+}
+@media(max-height:620px) and (min-width:761px){.t p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.k{display:none}}
+@media(prefers-reduced-motion:reduce){li a{transition:none}li a:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>Kai Vitiello</h1>
+  <p>Small websites I've built lately. Each one is a single HTML file, no frameworks.</p>
+ </div>
+ <a href="https://github.com/kaivitiello">github.com/kaivitiello</a>
+</header>
+<ul id="list"></ul>
+<script>
+{
+const P=[
+ {n:"Fresh Sheet",k:"Game",img:"fresh.jpg",u:"https://github.com/kaivitiello/fresh-sheet",
+  d:"A zamboni puzzle. Clean every scuffed tile on the rink before the water tank runs out, then pick the next rink from a level grid.",
+  x:"Keyboard, swipe or on-screen pad · undo and restart"},
+ {n:"Crate Diggers",k:"Shop",img:"crate.jpg",u:"https://github.com/kaivitiello/Filter-Grid",
+  d:"A made-up record store. Filter vinyl by genre, decade, condition and price, search, sort, and drop records in a basket.",
+  x:"18 records with generated sleeve art"},
+ {n:"NEPSAC Hockey Compare",k:"Stats",img:"nepsac.jpg",u:"https://claude.ai/artifact/4xYw3aQ8K4ram7VJkkmLzs",
+  d:"Prep hockey teams and players in one sortable table. Tick up to three to compare them side by side, or paste in a CSV to add more.",
+  x:"Saves imported data in the browser"}
+];
+document.getElementById("list").innerHTML=P.map(p=>`<li><a href="${p.u}"><img src="${p.img}" alt="Screenshot of ${p.n}"><div class="t"><h2>${p.n}<span>${p.k}</span></h2><p>${p.d}</p><div class="k">${p.x}</div></div></a></li>`).join("");
+}
+</script>
+</body>
+</html>
